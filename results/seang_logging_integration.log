@@ -1,0 +1,39 @@
+Member 3 Integration Check — Seang Logging Collector (sophea branch)
+Date: 2026-12-28
+Target: 127.0.0.1:8081 (UDP)
+
+[Build & Header Verification]
+- clang -Wall -Wextra -Werror -std=c11 -x c -fsyntax-only common/event_protocol.h -> PASS (0 errors, 0 warnings)
+- clang -Wall -Wextra -Werror -std=c11 logging/event_generator.c -o logging/event_generator -> PASS
+- clang -Wall -Wextra -Werror -std=c11 logging/log_collector.c -o logging/log_collector -> PASS
+
+[Sent Events]
+NodeA:
+  EVENT|NodeA|1798456667|121444000|User logged in
+  EVENT|NodeA|1798456668|122929000|File uploaded
+  EVENT|NodeA|1798456669|125278000|User logged out
+
+NodeB:
+  EVENT|NodeB|1798456673|934979000|User logged in
+  EVENT|NodeB|1798456674|940074000|File uploaded
+  EVENT|NodeB|1798456675|944410000|User logged out
+
+[Collector Output]
+UDP Log Collector started.
+Listening on port 8081...
+Press Ctrl+C to stop and display the timeline.
+Received event from NodeA: User logged in
+Received event from NodeA: File uploaded
+Received event from NodeA: User logged out
+Received event from NodeB: User logged in
+Received event from NodeB: File uploaded
+Received event from NodeB: User logged out
+
+========== MERGED EVENT TIMELINE ==========
+ 1. [1798456667.121444000] NodeA      | User logged in
+ 2. [1798456668.122929000] NodeA      | File uploaded
+ 3. [1798456669.125278000] NodeA      | User logged out
+ 4. [1798456673.934979000] NodeB      | User logged in
+ 5. [1798456674.940074000] NodeB      | File uploaded
+ 6. [1798456675.944410000] NodeB      | User logged out
+========== TOTAL EVENTS: 6 ==========

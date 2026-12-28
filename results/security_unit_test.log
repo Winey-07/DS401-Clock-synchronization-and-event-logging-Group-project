@@ -1,0 +1,1 @@
+PASS hmac_rejects=1 replay_rejects=1 sanity_holds=1 rate_drops=5
