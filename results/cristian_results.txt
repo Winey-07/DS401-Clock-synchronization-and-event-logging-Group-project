@@ -1,0 +1,18 @@
+
+====================================
+CRISTIAN SYNCHRONIZATION ROUND 1
+====================================
+Successful samples: 0/5
+
+Synchronization: INCOMPLETE
+Not enough successful samples.
+====================================
+
+====================================
+CRISTIAN SYNCHRONIZATION ROUND 2
+====================================
+Successful samples: 0/5
+
+Synchronization: INCOMPLETE
+Not enough successful samples.
+====================================
